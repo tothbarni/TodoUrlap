@@ -4,14 +4,15 @@ import { createContext } from "react";
 export const UrlapContext = createContext("");
 
 export const UrlapProvider = ({ children }) => {
-  const [urlapAdat, setUrlapAdat] = useState({ todo: "", datum: "2025-11-15" });
+  const [todoLista, setTodoLista] = useState([]);
 
   function listaba(adat){
     console.table(adat);
+    setTodoLista([...todoLista, adat]);
   }
 
   return (
-    <UrlapContext.Provider value={{ urlapAdat, setUrlapAdat, listaba }}>
+    <UrlapContext.Provider value={{ listaba, todoLista, setTodoLista }}>
       {children}
     </UrlapContext.Provider>
   );

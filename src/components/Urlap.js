@@ -1,9 +1,10 @@
 import React, { useState, useContext } from "react";
-import { UrlapContext } from "../contexts/UrlapContext";
+import { TodoContext } from "../contexts/TodoContext";
 
 export const Urlap = () => {
   const [urlapAdat, setUrlapAdat] = useState({ todo: "", datum: "2025-11-15" });
-  const { listaba } = useContext(UrlapContext);
+  const { todoHozzaad } = useContext(TodoContext);
+
   function mezoValt(event) {
     let kulcs = event.target.id;
     let ertek = event.target.value;
@@ -16,7 +17,7 @@ export const Urlap = () => {
 function kuldes(event) {
     event.preventDefault();
     console.log(urlapAdat);
-    listaba(urlapAdat);
+    todoHozzaad(urlapAdat);
 }
   return (
     <div style={{ width: "50%", margin: "0 auto" }}>

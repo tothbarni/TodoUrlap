@@ -1,6 +1,8 @@
 import { Urlap } from './components/Urlap';
 import { UrlapProvider } from './contexts/UrlapContext';
 import './App.css';
+import { TodoProvider } from './contexts/TodoContext';
+import Todo from './components/Todo';
 
 function App() {
   return (
@@ -9,9 +11,12 @@ function App() {
         <h1>Todo</h1>
       </header>
       <article>
-        <UrlapProvider>
-          <Urlap />
-        </UrlapProvider>
+        <TodoProvider>
+          <UrlapProvider>
+            <Urlap />
+            <Todo />
+          </UrlapProvider>
+        </TodoProvider>
       </article>
     </div>
   );
